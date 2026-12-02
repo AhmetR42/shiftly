@@ -4,9 +4,13 @@ Shift planning for supermarket teams. A manager builds the weekly rota, employee
 
 Built with **Laravel 13** (JSON API, Sanctum tokens) and **React 18 + TypeScript** (Vite, TanStack Query). English and Dutch, light and dark mode, works on a phone.
 
+**Live demo: https://shiftly-5aum.onrender.com**
+
+![Manager dashboard](docs/dashboard.webp)
+
 ## Try it
 
-On the login screen, press **Try as manager** or **Try as employee**. Every visitor gets their own sandbox team with three weeks of shifts, a few swap and time-off requests and one deliberate planning mistake. Sandbox teams are deleted after 24 hours.
+The demo runs on Render's free plan, which sleeps when idle, so the first load can take 30 to 50 seconds. On the login screen, press **Try as manager** or **Try as employee**. Every visitor gets their own sandbox team with three weeks of shifts, a few swap and time-off requests and one deliberate planning mistake. Sandbox teams are deleted after 24 hours.
 
 Fixed accounts (password `password`):
 
@@ -14,6 +18,16 @@ Fixed accounts (password `password`):
 | -------- | ----------------------- |
 | Manager  | `manager@shiftly.test`  |
 | Employee | `employee@shiftly.test` |
+
+## Screenshots
+
+| Rota with planning warnings | Editing a shift |
+| --- | --- |
+| ![Weekly rota grid](docs/rota.webp) | ![Shift modal with rest-time and contract-hours warnings](docs/shift-modal.webp) |
+| **Login** | **Dark mode** |
+| ![Login screen](docs/login.webp) | ![Dashboard in dark mode](docs/dashboard-dark.webp) |
+
+<p align="center"><img src="docs/phone.webp" alt="Rota on a phone" width="300"></p>
 
 ## What it does
 
