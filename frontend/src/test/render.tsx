@@ -9,7 +9,7 @@ export function renderWithProviders(ui: ReactElement, { locale = 'en' as Locale,
   return render(
     <QueryClientProvider client={client}>
       <I18nProvider locale={locale}>
-        <MemoryRouter initialEntries={[route]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>{ui}</MemoryRouter>
+        <MemoryRouter initialEntries={[route]}>{ui}</MemoryRouter>
       </I18nProvider>
     </QueryClientProvider>,
   );

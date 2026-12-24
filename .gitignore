@@ -27,3 +27,4 @@ Thumbs.db
 /public/assets
 /public/logo.svg
 /database/*.sqlite
+/public/theme.js

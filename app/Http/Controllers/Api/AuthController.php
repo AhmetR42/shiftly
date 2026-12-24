@@ -11,6 +11,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -48,7 +49,8 @@ class AuthController extends Controller
      */
     public function forgotPassword(ForgotPasswordRequest $request): JsonResponse
     {
-        Log::info('Password reset requested', ['email' => $request->input('email')]);
+        // Log only a fingerprint of the address, never the address itself.
+        Log::info('Password reset requested', ['email_hash' => hash('sha256', Str::lower($request->string('email')))]);
 
         return response()->json([
             'message' => 'If an account exists for this email, a reset link is on its way.',

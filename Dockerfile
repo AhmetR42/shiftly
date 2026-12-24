@@ -18,7 +18,7 @@ RUN composer dump-autoload --optimize --no-dev
 FROM php:8.4-cli-alpine
 WORKDIR /app
 COPY --from=vendor /app /app
-COPY --from=frontend /app/frontend/dist/index.html /app/frontend/dist/logo.svg /app/public/
+COPY --from=frontend /app/frontend/dist/index.html /app/frontend/dist/logo.svg /app/frontend/dist/theme.js /app/public/
 COPY --from=frontend /app/frontend/dist/assets /app/public/assets
 RUN rm -rf frontend && chown -R www-data:www-data storage bootstrap/cache database
 COPY docker/start.sh /usr/local/bin/start
